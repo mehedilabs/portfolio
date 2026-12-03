@@ -5,10 +5,18 @@ import { educationData } from "@/data/portfolioData";
 import { GraduationCap, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
 export const Education = () => {
+  // Show only the Philosophy (current) entry — HSC & SSC removed
+  const filteredEducation = educationData.filter(
+    (item) =>
+      item.isCurrent || item.degree?.toLowerCase().includes("philosophy"),
+  );
+
   return (
-    <section id="education" className="py-20 lg:py-28 relative overflow-hidden bg-grid-tech">
+    <section
+      id="education"
+      className="py-20 lg:py-28 relative overflow-hidden bg-grid-tech"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="space-y-3 mb-14 text-center sm:text-left">
           <div className="flex items-center gap-2 justify-center sm:justify-start">
@@ -22,19 +30,19 @@ export const Education = () => {
           </h2>
 
           <p className="text-slate-400 dark:text-slate-400 light:text-slate-600 text-base max-w-xl">
-            Formal education fostering deep analytical reasoning, logic, and self-directed academic excellence.
+            Formal education fostering deep analytical reasoning, logic, and
+            self-directed academic excellence.
           </p>
         </div>
 
-        {/* Education Timeline / Cards */}
+        {/* Education Cards — Philosophy only */}
         <div className="space-y-6 max-w-4xl">
-          {educationData.map((item, index) => (
+          {filteredEducation.map((item, index) => (
             <div
               key={index}
               className="relative rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 p-6 sm:p-8 hover:border-cyan-500/40 hover:shadow-xl hover:shadow-cyan-500/5 transition-all group"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                
                 {/* Degree & School info */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0 group-hover:scale-110 transition-transform">
@@ -73,7 +81,6 @@ export const Education = () => {
                     <span>{item.year}</span>
                   </span>
                 </div>
-
               </div>
 
               {/* Description */}
@@ -98,7 +105,6 @@ export const Education = () => {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

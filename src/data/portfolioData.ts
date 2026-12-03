@@ -8,11 +8,11 @@ export const personalInfo: PersonalInfo = {
   location: "Chandpur / Dhaka, Bangladesh",
   email: "mehedi.hasan.bd.dev@gmail.com",
   phone: "01877168787",
-  whatsapp: "01977168787",
-  whatsappUrl: "https://wa.me/8801977168787",
-  github: "https://github.com/",
-  linkedin: "https://linkedin.com/",
-  twitter: "https://twitter.com/",
+  whatsapp: "01877168787",
+  whatsappUrl: "https://wa.me/8801877168787",
+  github: "https://github.com/mehedilabs",
+  linkedin: "https://linkedin.com/in/mehedihasan",
+  twitter: "https://twitter.com/mehedilabs",
   bioHeadline: "More than just code.",
   bioShort:
     "Crafting intuitive, scalable, and responsive web applications with modern technologies. Focused on performance, clean code, and delightful user experiences.",
@@ -73,7 +73,7 @@ export const skillsData: SkillCategory[] = [
       { name: "MongoDB" },
       { name: "RESTful APIs" },
       { name: "CRUD Operations" },
-      { name: "JSON Data Handling" }
+      
     ]
   },
   {
@@ -85,7 +85,6 @@ export const skillsData: SkillCategory[] = [
       { name: "GitHub" },
       { name: "VS Code" },
       { name: "Vercel" },
-      { name: "npm / package managers" },
       { name: "Postman" }
     ]
   },
@@ -97,9 +96,8 @@ export const skillsData: SkillCategory[] = [
       { name: "Tailwind CSS" },
       { name: "Responsive Web Design" },
       { name: "Modern UI/UX Principles" },
-      { name: "Component Systems" },
-      { name: "Dark & Light Mode" },
-      { name: "Cross-Browser Compatibility" }
+      { name: "Component Systems" },  
+      { name: "shadcn/ui" }
     ]
   }
 ];

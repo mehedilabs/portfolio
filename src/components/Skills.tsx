@@ -2,13 +2,7 @@
 
 import React from "react";
 import { skillsData } from "@/data/portfolioData";
-import {
-  Code2,
-  Server,
-  Wrench,
-  Palette,
-  Sparkles
-} from "lucide-react";
+import { Code2, Server, Wrench, Palette, Sparkles } from "lucide-react";
 
 export const Skills = () => {
   const getCategoryIcon = (iconName: string) => {
@@ -27,9 +21,11 @@ export const Skills = () => {
   };
 
   return (
-    <section id="skills" className="py-20 lg:py-28 relative overflow-hidden bg-grid-tech">
+    <section
+      id="skills"
+      className="py-20 lg:py-28 relative overflow-hidden bg-grid-tech"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="space-y-3 mb-14 text-center sm:text-left">
           <div className="flex items-center gap-2 justify-center sm:justify-start">
@@ -48,7 +44,8 @@ export const Skills = () => {
           </div>
 
           <p className="text-slate-400 dark:text-slate-400 light:text-slate-600 text-base max-w-xl">
-            A solid foundation across modern frontend architecture, backend RESTful systems, and development tooling.
+            A solid foundation across modern frontend architecture, backend
+            RESTful systems, and development tooling.
           </p>
         </div>
 
@@ -92,16 +89,9 @@ export const Skills = () => {
                   ))}
                 </div>
               </div>
-
-              {/* Bottom micro status */}
-              <div className="pt-6 mt-6 border-t border-white/5 dark:border-white/5 light:border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                <span>Verified Stack</span>
-                <span className="text-cyan-400 font-mono font-medium">100% Focused</span>
-              </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
