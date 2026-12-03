@@ -106,155 +106,250 @@ export const skillsData: SkillCategory[] = [
 
 export const projectsData: Project[] = [
   {
-    slug: "live-weather",
-    title: "Live Weather",
-    tagline: "Real-time atmospheric insights and global weather forecasts",
+    slug: "wedplan",
+    title: "WedPlan",
+    tagline: "Wedding Planning Platform",
     shortDescription:
-      "A fast, modern weather forecasting application providing real-time meteorological conditions, search by city, dynamic weather metrics, and clean responsive UI.",
+      "A modern wedding planning platform designed to simplify the process of discovering wedding services, connecting with vendors, and managing bookings in one place.",
     fullDescription:
-      "Live Weather is a sleek web application built to offer instantaneous weather conditions, temperature readouts, atmospheric pressure, humidity, wind velocity, and multi-day forecasts for global locations. Designed with a mobile-first philosophy, it combines clean typography and visual condition indicators to deliver weather data with clarity and speed.",
-    image: "/images/projects/live-weather.jpg",
-    liveUrl: "https://live-weather-sky.vercel.app/",
-    githubUrl: "https://github.com/mehedilabs/live-weather", // User can easily update
-    tags: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Weather API", "Responsive"],
-    role: "Lead Frontend Developer & UI Designer",
-    duration: "2024",
-    category: "Web Application",
-    overview: [
-      "Live Weather provides users with an instant snapshot of real-time conditions around the world.",
-      "Engineered with responsive design principles to ensure smooth interaction across smartphones, tablets, and desktop displays.",
-      "Implements dynamic visual cards tailored to current conditions such as clear skies, rain, clouds, or snow."
-    ],
-    features: [
-      "Real-time weather data search for cities worldwide with instant suggestions.",
-      "Comprehensive metrics including humidity, wind speed, visibility, and thermal comfort.",
-      "Temperature toggle between Celsius and Fahrenheit.",
-      "Responsive card layout with smooth status feedback and error handling for invalid locations.",
-      "Lightweight footprint with zero layout shifts and fast initial page load."
-    ],
-    technologies: [
-      { name: "Next.js", category: "Frontend" },
-      { name: "React", category: "Frontend" },
-      { name: "TypeScript", category: "Frontend" },
-      { name: "Tailwind CSS", category: "Styling" },
-      { name: "OpenWeather API", category: "API" },
-      { name: "Vercel", category: "Deployment" }
-    ],
-    challenges: [
+      "WedPlan connects customers, vendors, and administrators through a role-based platform with service management, booking workflows, and premium subscriptions.",
+    image: "/images/projects/wedplan.png",
+    liveUrl: "https://wedplan-mehedilabs.vercel.app/",
+    repositories: [
       {
-        challenge: "Handling asynchronous API responses and network latencies gracefully.",
-        solution: "Implemented robust loading state skeletons and comprehensive try/catch boundaries with user-friendly error messages."
+        label: "Frontend Repository",
+        shortLabel: "Frontend",
+        url: "https://github.com/mehedilabs/wedplan-client"
       },
       {
-        challenge: "Displaying dense weather metrics cleanly on ultra-narrow 360px mobile viewports.",
-        solution: "Designed a modular grid system that re-flows intelligently into single-column cards on small screens."
+        label: "Backend Repository",
+        shortLabel: "Backend",
+        url: "https://github.com/mehedilabs/wedplan-server"
       }
     ],
-    futureImprovements: [
-      "Add interactive radar maps and precipitation charts.",
-      "Support browser geolocation auto-detection on first visit with permission consent.",
-      "Store recently searched cities in local storage for quick access."
-    ]
-  },
-  {
-    slug: "bazar-dor",
-    title: "Bazar Dor",
-    tagline: "Daily essential commodity price tracker and market monitor",
-    shortDescription:
-      "A consumer-focused daily commodity price tracking platform delivering transparent local market rates, categorization, and easy product price comparisons.",
-    fullDescription:
-      "Bazar Dor is an intuitive market analytics platform tailored to help everyday consumers and households track daily market rates of essential groceries, vegetables, fish, meat, and dry goods. The application focuses on data clarity, clean categorizations, and rapid search to keep buyers informed before visiting the local market.",
-    image: "/images/projects/bazar-dor.jpg",
-    liveUrl: "https://bazar-dor-delta.vercel.app/",
-    githubUrl: "https://github.com/mehedilabs/bazar-dor", // User can easily update
-    tags: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Data Visualization", "Marketplace"],
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Better Auth",
+      "MongoDB",
+      "Express.js",
+      "Stripe",
+      "Lucide React"
+    ],
     role: "Full-Stack Developer",
-    duration: "2024",
-    category: "E-Commerce / Market Analytics",
+    category: "Full-Stack Platform",
     overview: [
-      "Empowers consumers with transparent price tracking for essential daily grocery and kitchen supplies.",
-      "Features categorized item lists (vegetables, protein, staples, spices) with unit pricing.",
-      "Designed with high-contrast accessibility so users can quickly look up prices on mobile devices while shopping."
+      "A modern wedding planning platform designed to simplify the process of discovering wedding services, connecting with vendors, and managing bookings in one place.",
+      "WedPlan connects customers, vendors, and administrators through a role-based platform with service management, booking workflows, and premium subscriptions.",
+      "Built across dedicated client and server repositories using Next.js, TypeScript, Tailwind CSS, shadcn/ui, Better Auth, Express.js, MongoDB, and Stripe."
     ],
     features: [
-      "Categorized commodity explorer with instant keyword filtering.",
-      "Unit price indicators (per KG, dozen, liter) with daily fluctuation indicators.",
-      "Shopping list builder to estimate total grocery budget before visiting markets.",
-      "Mobile-optimized list and card views with touch-friendly tap targets.",
-      "Fast client-side search with zero delay."
+      "Email/password and Google authentication.",
+      "Role-based customer, vendor, and admin access.",
+      "Wedding service discovery and browsing.",
+      "Service details and booking requests.",
+      "Customer booking management.",
+      "Vendor service creation and management.",
+      "Service approval workflow.",
+      "Vendor booking request management.",
+      "Admin dashboard and user management.",
+      "Stripe-powered premium subscription.",
+      "Responsive design and loading/error states."
     ],
     technologies: [
-      { name: "React", category: "Frontend" },
       { name: "Next.js", category: "Frontend" },
+      { name: "React", category: "Frontend" },
       { name: "TypeScript", category: "Frontend" },
       { name: "Tailwind CSS", category: "Styling" },
-      { name: "Vercel", category: "Deployment" }
+      { name: "shadcn/ui", category: "UI" },
+      { name: "Lucide React", category: "UI" },
+      { name: "Better Auth", category: "Auth" },
+      { name: "Express.js", category: "Backend" },
+      { name: "MongoDB", category: "Database" },
+      { name: "Stripe", category: "Payments" }
     ],
-    challenges: [
-      {
-        challenge: "Organizing multiple categories and sub-items without overwhelming mobile users.",
-        solution: "Structured tabbed category pills and collapsible sections with smooth transitions."
-      },
-      {
-        challenge: "Ensuring high readability under outdoor daylight conditions.",
-        solution: "Adopted clean typography hierarchy with high-contrast badge indicators."
-      }
-    ],
-    futureImprovements: [
-      "Historical price change charts to visualize weekly and monthly inflation trends.",
-      "Community crowdsourced reporting for local neighborhood market prices.",
-      "Offline progressive web app (PWA) support."
-    ]
+    architecture: {
+      summary:
+        "Decoupled client-server architecture separating the Next.js wedding marketplace UI from the Express.js and MongoDB API backend.",
+      frontendRepoUrl: "https://github.com/mehedilabs/wedplan-client",
+      frontend: [
+        "Next.js, React, and TypeScript application",
+        "Tailwind CSS, shadcn/ui components, and Lucide React icons",
+        "Better Auth client flow with email/password and Google sign-in",
+        "Role-based customer, vendor, and admin interfaces with responsive loading and error states"
+      ],
+      backendRepoUrl: "https://github.com/mehedilabs/wedplan-server",
+      backend: [
+        "Express.js REST API connected to MongoDB",
+        "Role-based access control for customers, vendors, and administrators",
+        "Service listing creation, approval workflow, and booking request management",
+        "Stripe integration for premium subscriptions"
+      ]
+    }
   },
   {
-    slug: "bangla-news-24",
-    title: "Bangla News 24",
-    tagline: "Dynamic Bengali digital news portal and editorial hub",
+    slug: "booknook",
+    title: "BookNook",
+    tagline: "A Small Online Library",
     shortDescription:
-      "A modern Bengali digital news and media platform featuring categorized breaking updates, responsive editorial layouts, reader-friendly typography, and fast performance.",
+      "A modern online library platform where readers can discover books, explore book details, borrow available copies, and manage their personal library.",
     fullDescription:
-      "Bangla News 24 is a comprehensive digital journalism portal designed to present breaking news, national affairs, technology, sports, and editorial features in Bengali script. Built with high editorial standards, the platform emphasizes reading comfort, responsive media embeds, categorized content curation, and rapid navigation across news desks.",
-    image: "/images/projects/bangla-news-24.jpg",
-    liveUrl: "https://news-bangla-24-one.vercel.app/",
-    githubUrl: "https://github.com/mehedilabs/news-bangla-24", // User can easily update
-    tags: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Bengali Typography", "Media Portal"],
-    role: "Frontend Architect & Designer",
-    duration: "2024",
-    category: "Media & Editorial",
+      "BookNook makes book discovery and borrowing simple through book management, borrowing workflows, authentication, and personal library features.",
+    image: "/images/projects/booknook.png",
+    liveUrl: "https://booknook-mehedilabs.vercel.app/",
+    repositories: [
+      {
+        label: "Frontend Repository",
+        shortLabel: "Frontend",
+        url: "https://github.com/mehedilabs/booknook-client"
+      },
+      {
+        label: "Backend Repository",
+        shortLabel: "Backend",
+        url: "https://github.com/mehedilabs/booknook-server"
+      }
+    ],
+    tags: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Better Auth",
+      "MongoDB",
+      "Express.js",
+      "Cloudinary",
+      "Swiper",
+      "Lucide React",
+      "Sonner"
+    ],
+    role: "Full-Stack Developer",
+    category: "Online Library Platform",
     overview: [
-      "Modern Bengali digital journalism web portal offering curated categories and breaking alerts.",
-      "Special emphasis on typography rendering for Bengali fonts, line-height balancing, and reading comfort.",
-      "Engineered for high editorial throughput with clean cards, lead story hero banners, and category sidebars."
+      "A modern online library platform where readers can discover books, explore book details, borrow available copies, and manage their personal library.",
+      "BookNook makes book discovery and borrowing simple through book management, borrowing workflows, authentication, and personal library features.",
+      "Engineered with Next.js 16, React 19, and Tailwind CSS v4 on the client, paired with an Express.js and MongoDB server handling borrowing rules, copy availability, and Cloudinary cover uploads."
     ],
     features: [
-      "Lead story hero section with prominent headline, badge, and timestamp.",
-      "Desk navigation: National, Politics, Economy, Tech, Sports, and International.",
-      "Bengali font rendering optimization with crisp readability on high-density screens.",
-      "Social sharing buttons and reading time estimation.",
-      "Fully responsive magazine layout that stacks elegantly on mobile screens."
+      "Email/password and Google authentication.",
+      "Browse and discover books.",
+      "Detailed book information.",
+      "Add, edit, and delete personal book listings.",
+      "Borrow available books.",
+      "Prevent duplicate active borrowing.",
+      "Borrowing history.",
+      "Return borrowed books.",
+      "Automatic available-copy updates.",
+      "User profile management.",
+      "Cloudinary book cover uploads.",
+      "Responsive interface."
+    ],
+    technologies: [
+      { name: "Next.js 16", category: "Frontend" },
+      { name: "React 19", category: "Frontend" },
+      { name: "TypeScript", category: "Frontend" },
+      { name: "Tailwind CSS v4", category: "Styling" },
+      { name: "shadcn/ui", category: "UI" },
+      { name: "Swiper", category: "UI" },
+      { name: "Lucide React", category: "UI" },
+      { name: "Sonner", category: "UI" },
+      { name: "Better Auth", category: "Auth" },
+      { name: "Express.js", category: "Backend" },
+      { name: "MongoDB", category: "Database" },
+      { name: "Cloudinary", category: "Media" }
+    ],
+    architecture: {
+      summary:
+        "Full-stack library architecture pairing a Next.js 16 and React 19 frontend with an Express.js and MongoDB backend service.",
+      frontendRepoUrl: "https://github.com/mehedilabs/booknook-client",
+      frontend: [
+        "Next.js 16, React 19, and TypeScript client",
+        "Tailwind CSS v4, shadcn/ui, Swiper carousels, Lucide React, and Sonner notifications",
+        "Better Auth email/password and Google authentication with user profile management",
+        "Book discovery, detailed book views, personal book listing CRUD, and borrowing history"
+      ],
+      backendRepoUrl: "https://github.com/mehedilabs/booknook-server",
+      backend: [
+        "Express.js API server with MongoDB data persistence",
+        "Borrowing and return endpoints with duplicate active-borrowing prevention",
+        "Automatic available-copy inventory updates on borrow and return",
+        "Cloudinary book cover upload support"
+      ]
+    }
+  },
+  {
+    slug: "bazardor",
+    title: "BazarDor (বাজার দর)",
+    tagline: "Your Everyday Market Price Companion",
+    shortDescription:
+      "A responsive market price web application that helps users explore the latest available prices of everyday essentials in Bangladesh.",
+    fullDescription:
+      "Users can browse products by category, compare market prices, track price changes, sort products by price, and view detailed pricing information through a clean and user-friendly interface.",
+    image: "/images/projects/bazardor.png",
+    liveUrl: "https://bazar-dor-delta.vercel.app/",
+    repositories: [
+      {
+        label: "GitHub Repository",
+        shortLabel: "GitHub",
+        url: "https://github.com/mehedilabs/bazar-dor"
+      }
+    ],
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DaisyUI",
+      "Better Auth",
+      "REST API",
+      "React Hot Toast"
+    ],
+    role: "Full-Stack Developer",
+    category: "Market Price Tracker",
+    overview: [
+      "A responsive market price web application that helps users explore the latest available prices of everyday essentials in Bangladesh.",
+      "Users can browse products by category, compare market prices, track price changes, sort products by price, and view detailed pricing information through a clean and user-friendly interface.",
+      "Implemented in a unified Next.js repository with TypeScript, Tailwind CSS, DaisyUI, Better Auth, REST API integration, React Hot Toast feedback, and loading skeletons."
+    ],
+    features: [
+      "Market price tracking for everyday essentials.",
+      "Price change ticker.",
+      "Rising and falling price sections.",
+      "Product category browsing.",
+      "Product details and price summaries.",
+      "Minimum, maximum, and average prices.",
+      "Market-wise price comparisons.",
+      "Sorting by lowest and highest price.",
+      "Email/password and social authentication.",
+      "Google and GitHub authentication options.",
+      "User profile management.",
+      "Responsive design.",
+      "Loading skeletons and empty states."
     ],
     technologies: [
       { name: "Next.js", category: "Frontend" },
       { name: "React", category: "Frontend" },
       { name: "TypeScript", category: "Frontend" },
       { name: "Tailwind CSS", category: "Styling" },
-      { name: "Vercel", category: "Deployment" }
+      { name: "DaisyUI", category: "UI" },
+      { name: "React Hot Toast", category: "UI" },
+      { name: "Better Auth", category: "Auth" },
+      { name: "REST API", category: "API" }
     ],
-    challenges: [
-      {
-        challenge: "Rendering complex Bengali Unicode typography with optimal line spacing and zero glyph clipping.",
-        solution: "Carefully tuned font-family stacks, font-feature settings, and leading ratios across breakpoints."
-      },
-      {
-        challenge: "Maintaining fast page loads despite rich editorial images and frequent article cards.",
-        solution: "Used modern Next.js image loading techniques and deferred non-critical assets."
-      }
-    ],
-    futureImprovements: [
-      "Bookmark articles to local storage for offline read-it-later access.",
-      "Text-to-speech audio reader for accessibility.",
-      "Dark mode reading theme toggle specifically optimized for night readers."
-    ]
+    architecture: {
+      summary:
+        "Single-repository Next.js web application integrating REST API market data, Better Auth authentication, and responsive UI components.",
+      frontendRepoUrl: "https://github.com/mehedilabs/bazar-dor",
+      frontend: [
+        "Next.js, React, and TypeScript application architecture",
+        "Tailwind CSS, DaisyUI component styling, and React Hot Toast notifications",
+        "REST API integration for category browsing, price tickers, min/max/average summaries, sorting, and market comparisons",
+        "Better Auth authentication with email/password, Google, and GitHub sign-in plus profile management, loading skeletons, and empty states"
+      ]
+    }
   }
 ];
 
@@ -306,7 +401,7 @@ export const achievementsData: AchievementItem[] = [
     year: "2024",
     badge: "Milestone",
     description:
-      "Successfully developed, deployed, and verified multiple end-to-end web applications (Live Weather, Bazar Dor, Bangla News 24) on modern cloud infrastructure with zero downtime."
+      "Successfully developed, deployed, and verified full-stack web applications (WedPlan, BookNook, and BazarDor) on modern cloud infrastructure."
   },
   {
     title: "Frontend Engineering & Responsive UI",

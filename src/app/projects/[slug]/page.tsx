@@ -5,18 +5,18 @@ import type { Metadata } from "next";
 import { projectsData } from "@/data/portfolioData";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ProjectScreenshot } from "@/components/ProjectScreenshot";
 import {
   ArrowLeft,
   ExternalLink,
   CheckCircle2,
-  AlertTriangle,
-  Lightbulb,
-  Sparkles,
   Layers,
-  Calendar,
   UserCheck,
   Tag,
   ArrowRight,
+  GitBranch,
+  Monitor,
+  Server,
 } from "lucide-react";
 import { GithubIcon } from "@/components/SocialIcons";
 
@@ -45,11 +45,12 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} — Project Case Study | Mehedi Hasan`,
+    title: `${project.title} — ${project.tagline} | Mehedi Hasan`,
     description: project.shortDescription,
     openGraph: {
       title: `${project.title} — Mehedi Hasan Portfolio`,
       description: project.shortDescription,
+      images: [project.image],
     },
   };
 }
@@ -62,7 +63,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  // Find next/prev project for easy navigation
   const currentIndex = projectsData.findIndex((p) => p.slug === slug);
   const nextProject =
     currentIndex < projectsData.length - 1
@@ -78,9 +78,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <Navbar />
 
       <main className="flex-1 pt-28 pb-20 bg-grid-tech">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
           {/* Back Navigation & Breadcrumb */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/#projects"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-400 hover:text-cyan-400 transition-colors"
@@ -103,45 +103,57 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.tagline}
             </p>
             <p className="text-sm sm:text-base text-slate-400 dark:text-slate-400 light:text-slate-600 max-w-3xl leading-relaxed">
+              {project.shortDescription}
+            </p>
+            <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 light:text-slate-700 max-w-3xl leading-relaxed">
               {project.fullDescription}
             </p>
 
-            {/* CTA action buttons */}
+            {/* CTA Action Buttons */}
             <div className="pt-2 flex flex-wrap gap-3">
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all"
               >
-                <span>Open Live Project</span>
+                <span>Live Demo</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
 
-              {project.githubUrl ? (
+              {project.repositories.map((repo) => (
                 <a
-                  href={project.githubUrl}
+                  key={repo.url}
+                  href={repo.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[#0f172a] dark:bg-[#0f172a] light:bg-white text-slate-200 dark:text-slate-200 light:text-slate-800 border border-white/10 dark:border-white/10 light:border-slate-300 hover:border-cyan-500/40 hover:text-cyan-400 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#0f172a] dark:bg-[#0f172a] light:bg-white text-slate-200 dark:text-slate-200 light:text-slate-800 border border-white/10 dark:border-white/10 light:border-slate-300 hover:border-cyan-500/40 hover:text-cyan-400 transition-all"
                 >
                   <GithubIcon className="w-4 h-4" />
-                  <span>GitHub Repository</span>
+                  <span>{repo.label}</span>
                 </a>
-              ) : (
-                <span className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs text-slate-500 bg-[#0f172a]/50 border border-white/5">
-                  Repository available on request
-                </span>
-              )}
+              ))}
+            </div>
+          </div>
+
+          {/* Project Screenshot Showcase */}
+          <div className="rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 p-2 sm:p-3 shadow-2xl">
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-900">
+              <ProjectScreenshot
+                project={project}
+                variant="detail"
+                priority
+                sizes="(max-width: 1024px) 100vw, 960px"
+              />
             </div>
           </div>
 
           {/* Project Metadata Ribbon */}
-          <div className="p-6 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
             <div>
               <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                <UserCheck className="w-3.5 h-3.5 text-cyan-400" />
-                <span>My Role</span>
+                <UserCheck className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <span>Role</span>
               </p>
               <p className="text-xs sm:text-sm font-bold text-white dark:text-white light:text-slate-900">
                 {project.role}
@@ -150,17 +162,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             <div>
               <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Timeline</span>
-              </p>
-              <p className="text-xs sm:text-sm font-bold text-white dark:text-white light:text-slate-900">
-                {project.duration || "Active Project"}
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                <Tag className="w-3.5 h-3.5 text-cyan-400" />
+                <Tag className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span>Category</span>
               </p>
               <p className="text-xs sm:text-sm font-bold text-white dark:text-white light:text-slate-900">
@@ -170,11 +172,23 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             <div>
               <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-cyan-400" />
+                <GitBranch className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <span>Repositories</span>
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-white dark:text-white light:text-slate-900">
+                {project.repositories.length > 1
+                  ? "Client & Server"
+                  : "Single Repository"}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span>Deployment</span>
               </p>
               <p className="text-xs sm:text-sm font-bold text-cyan-400">
-                Vercel Cloud
+                Vercel
               </p>
             </div>
           </div>
@@ -185,7 +199,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               <span>Project Overview</span>
             </h2>
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 space-y-3">
+            <div className="p-5 sm:p-8 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 space-y-3">
               {project.overview.map((paragraph, index) => (
                 <p
                   key={index}
@@ -197,36 +211,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Technology Stack Badges */}
-          <div className="space-y-4">
-            <h2 className="text-xl sm:text-2xl font-bold text-white dark:text-white light:text-slate-900 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span>Technology Stack</span>
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {project.technologies.map((tech, index) => (
-                <div
-                  key={index}
-                  className="p-4 rounded-xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 flex items-center justify-between"
-                >
-                  <span className="text-sm font-semibold text-white dark:text-white light:text-slate-900">
-                    {tech.name}
-                  </span>
-                  <span className="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-md">
-                    {tech.category}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Key Features */}
           <div className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold text-white dark:text-white light:text-slate-900 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span>Key Features &amp; Implementation</span>
+              <span>Key Features</span>
             </h2>
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 space-y-4">
+            <div className="p-5 sm:p-8 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
               {project.features.map((feature, index) => (
                 <div key={index} className="flex items-start gap-3">
                   <div className="w-5 h-5 rounded-full bg-cyan-500/10 flex items-center justify-center shrink-0 mt-0.5">
@@ -240,63 +231,137 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Development Challenges & Solutions */}
+          {/* Technology Stack */}
           <div className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold text-white dark:text-white light:text-slate-900 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span>Development Challenges &amp; Technical Solutions</span>
+              <span>Technology Stack</span>
             </h2>
-            <div className="space-y-4">
-              {project.challenges.map((item, index) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              {project.technologies.map((tech, index) => (
                 <div
                   key={index}
-                  className="p-6 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 space-y-3"
+                  className="p-4 rounded-xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 flex items-center justify-between gap-2"
                 >
-                  <div className="flex items-start gap-2.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs uppercase font-bold text-amber-400">
-                        Challenge
-                      </p>
-                      <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 light:text-slate-700 mt-1">
-                        {item.challenge}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-white/5 dark:border-white/5 light:border-slate-100 flex items-start gap-2.5">
-                    <Lightbulb className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs uppercase font-bold text-cyan-400">
-                        Solution
-                      </p>
-                      <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 light:text-slate-700 mt-1">
-                        {item.solution}
-                      </p>
-                    </div>
-                  </div>
+                  <span className="text-sm font-semibold text-white dark:text-white light:text-slate-900">
+                    {tech.name}
+                  </span>
+                  <span className="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-md shrink-0">
+                    {tech.category}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Potential Improvements & Future Plans */}
+          {/* Frontend & Backend Architecture */}
           <div className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold text-white dark:text-white light:text-slate-900 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span>Potential Improvements &amp; Future Plans</span>
+              <span>
+                {project.architecture.backend
+                  ? "Frontend & Backend Architecture"
+                  : "Application Architecture"}
+              </span>
             </h2>
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 space-y-3">
-              {project.futureImprovements.map((improvement, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-cyan-500/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+
+            <p className="text-sm sm:text-base text-slate-400 dark:text-slate-400 light:text-slate-600 leading-relaxed">
+              {project.architecture.summary}
+            </p>
+
+            <div
+              className={`grid grid-cols-1 ${
+                project.architecture.backend ? "md:grid-cols-2" : ""
+              } gap-4`}
+            >
+              {/* Frontend / Application Card */}
+              <div className="p-5 sm:p-6 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                        <Monitor className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-base font-bold text-white dark:text-white light:text-slate-900">
+                        {project.architecture.backend
+                          ? "Frontend Client"
+                          : "Application Stack"}
+                      </h3>
+                    </div>
                   </div>
-                  <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 light:text-slate-700">
-                    {improvement}
-                  </p>
+
+                  <ul className="space-y-2.5">
+                    {project.architecture.frontend.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-sm text-slate-300 dark:text-slate-300 light:text-slate-700"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-2" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
+
+                <div className="pt-3 border-t border-white/5 dark:border-white/5 light:border-slate-200">
+                  <a
+                    href={project.architecture.frontendRepoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors break-all"
+                  >
+                    <GithubIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      {project.architecture.backend
+                        ? "View Frontend Repository"
+                        : "View GitHub Repository"}
+                    </span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Backend Card (only for multi-repo projects) */}
+              {project.architecture.backend &&
+                project.architecture.backendRepoUrl && (
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0b0f19] dark:bg-[#0b0f19] light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                          <Server className="w-4 h-4" />
+                        </div>
+                        <h3 className="text-base font-bold text-white dark:text-white light:text-slate-900">
+                          Backend Server
+                        </h3>
+                      </div>
+
+                      <ul className="space-y-2.5">
+                        {project.architecture.backend.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 text-sm text-slate-300 dark:text-slate-300 light:text-slate-700"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-2" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-3 border-t border-white/5 dark:border-white/5 light:border-slate-200">
+                      <a
+                        href={project.architecture.backendRepoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors break-all"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span>View Backend Repository</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                      </a>
+                    </div>
+                  </div>
+                )}
             </div>
           </div>
 

@@ -17,7 +17,7 @@ const faqItems = [
   {
     question: "What projects has he built?",
     answer:
-      "Some of my projects include Bazar Dor, Bangla News 24, Live Weather, and MoonVibe Fashion. You can explore them in the Projects section of this portfolio.",
+      "My featured projects are WedPlan (Wedding Planning Platform), BookNook (A Small Online Library), and BazarDor (Your Everyday Market Price Companion). You can explore them in the Projects section of this portfolio.",
   },
   {
     question: "Does he have work experience?",

@@ -1,3 +1,31 @@
+export interface ProjectRepository {
+  label: string;
+  shortLabel: string;
+  url: string;
+}
+
+export interface ProjectArchitecture {
+  summary: string;
+  frontendRepoUrl: string;
+  frontend: string[];
+  backendRepoUrl?: string;
+  backend?: string[];
+}
+
+export interface ProjectTechnology {
+  name: string;
+  category:
+    | "Frontend"
+    | "Backend"
+    | "Styling"
+    | "Auth"
+    | "Database"
+    | "Payments"
+    | "Media"
+    | "UI"
+    | "API";
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -6,22 +34,14 @@ export interface Project {
   fullDescription: string;
   image: string;
   liveUrl: string;
-  githubUrl: string;
+  repositories: ProjectRepository[];
   tags: string[];
   role: string;
-  duration?: string;
   category: string;
   overview: string[];
   features: string[];
-  technologies: {
-    name: string;
-    category: "Frontend" | "Backend" | "Styling" | "Deployment" | "API";
-  }[];
-  challenges: {
-    challenge: string;
-    solution: string;
-  }[];
-  futureImprovements: string[];
+  technologies: ProjectTechnology[];
+  architecture: ProjectArchitecture;
 }
 
 export interface SkillCategory {
